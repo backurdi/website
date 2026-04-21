@@ -8,7 +8,8 @@ const Projects = () => {
       <div className="flex flex-col gap-4">
         <h1 className="text-4xl font-bold">My Projects</h1>
         <p className="text-lg text-gray-600 dark:text-gray-400">
-          Here are some of the projects I've built and launched
+          Here are some of the projects I&apos;ve built and
+          launched
         </p>
       </div>
 
