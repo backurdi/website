@@ -6,6 +6,7 @@
     "build": "next build",
     "dev": "next dev",
     "start": "next start",
+    "generate:cv": "node scripts/generate-cv.mjs",
     "postinstall": "prisma generate",
     "lint": "eslint --ext .ts,.tsx ./src --no-error-on-unmatched-pattern",
     "lint:fix": "eslint --ext .ts,.tsx ./src --no-error-on-unmatched-pattern --fix",

@@ -20,12 +20,17 @@ const AboutPage = () => {
 
         <p className="mb-5">
           I&apos;m a software engineer from Denmark with over 7
-          years of experience, currently solving problems for
-          sales people in regulated companies. Building
-          complicated systems, utilizing amazing UI/UX flows and
-          state of the art technologies. Getting my hands dirty
-          with AI API&apos;s, vector databases, and building cool
-          stuff.
+          years of experience, currently working at
+          JP/Politikens Hus. I was the first developer on a
+          self-service project focused on building a white-label
+          solution that can scale across the company&apos;s
+          brands. I take projects from idea to delivery,
+          working closely with business stakeholders and
+          designers while building both frontend and backend
+          systems with technologies like Next.js, Tailwind,
+          OS Zero, and NestJS. I also took part in hiring the
+          two additional developers who joined the team and led
+          the team from there.
         </p>
       </div>
 

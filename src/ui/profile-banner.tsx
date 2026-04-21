@@ -117,7 +117,7 @@ export const ProfileBanner = () => {
         >
           <div className="flex items-center gap-1">
             <FaReact size={16} className="fill-rose-100/50" />
-            <span>CTO @ Capio.pro</span>
+            <span>Software Engineer @ JP/Politikens Hus</span>
           </div>
 
           <div className="flex items-center gap-1">

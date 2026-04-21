@@ -1,5 +1,45 @@
 export const projects = [
   {
+    title: 'JP/Politikens Hus',
+    description:
+      'First developer on a self-service white-label platform for the group’s brands.',
+    techStack: [
+      'TypeScript',
+      'Next.js',
+      'TailwindCSS',
+      'OS Zero',
+      'NestJS',
+    ],
+    thumb: '/images/projects-logo/jpph.jpeg',
+    descriptionLong: `
+      <p class="mb-4 text-md line-height-1.2 leading-relaxed">
+        At JP/Politikens Hus, I was the first developer on a self-service project built to support multiple brands across the company.
+      </p>
+
+      <p class="mb-4 text-md line-height-1.2 leading-relaxed">
+        The goal was to create a full white-label solution that could be rolled out across the group while still matching the look, feel, and technical setup of the existing sites.
+      </p>
+
+      <p class="mb-4 text-md line-height-1.2 leading-relaxed">
+        I took the project from start to finish, working closely with the business side and designers to shape the solution and carry it through delivery.
+      </p>
+
+      <p class="mb-4 text-md line-height-1.2 leading-relaxed">
+        I also took part in hiring the two additional developers who joined the project and led the team from that point onward.
+      </p>
+
+      <h2 class="mb-4 mt-6 text-2xl font-bold">My Contributions</h2>
+
+      <ul class="mb-6 ml-6 list-disc space-y-2 text-md line-height-1.2">
+        <li class="leading-relaxed">Served as the first developer on the project and helped define the technical direction</li>
+        <li class="leading-relaxed">Built both the frontend and backend using Next.js, TailwindCSS, OS Zero, and NestJS</li>
+        <li class="leading-relaxed">Worked directly with business stakeholders and designers throughout the project</li>
+        <li class="leading-relaxed">Helped hire two additional developers and led the team as the project expanded</li>
+        <li class="leading-relaxed">Delivered a white-label self-service solution designed to scale across the company’s brands</li>
+      </ul>
+    `,
+  },
+  {
     title: 'Capio.pro',
     description:
       'Marketing automation tool and CRM for regulated industries.',

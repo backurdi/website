@@ -48,9 +48,9 @@ export const techUsed = [
     skillLevel: 3,
   },
   {
-    title: 'OpenAI',
+    title: 'AI',
     Icon: TbBrandOpenai,
-    skillLevel: 2,
+    skillLevel: 3,
   },
   {
     title: 'Vue.js',
