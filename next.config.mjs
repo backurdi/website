@@ -19,6 +19,14 @@ const config = {
     locales: ['en'],
     defaultLocale: 'en',
   },
+  async rewrites() {
+    return [
+      {
+        source: '/email',
+        destination: '/email.html',
+      },
+    ];
+  },
   images: {
     remotePatterns: [
       {

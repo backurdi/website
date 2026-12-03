@@ -40,3 +40,7 @@ yarn-error.log*
 
 # typescript
 *.tsbuildinfo
+
+# generated React Email web view
+/public/email.html
+/public/email.txt
