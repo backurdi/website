@@ -3,8 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "build": "next build",
-    "prebuild": "tsx scripts/render-email.ts",
+    "build": "tsx scripts/render-email.ts && next build",
     "dev": "tsx scripts/render-email.ts && next dev",
     "start": "next start",
     "generate:cv": "node scripts/generate-cv.mjs",

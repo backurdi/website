@@ -6,7 +6,7 @@ This is a [T3 Stack](https://create.t3.gg/) project bootstrapped with `create-t3
 
 The portfolio is also a [React Email](https://react.email) template at `emails/backurdi-site.tsx`. It follows the site: the hero (“Creating value for over 9 years”), about text, CV, projects, skills, and the contact links (GitHub, LinkedIn, bachir.kurdi@gmail.com, [backurdi.com](https://www.backurdi.com), and the CV). Images use absolute `https://www.backurdi.com` URLs. The hobby icons are PNG renditions of the site SVGs so clients that do not show SVG still render them. Satoshi and Cascadia are loaded from the site, with Arial and Courier New as fallbacks.
 
-`npm run build` renders the email before Next.js builds. The HTML is written to `public/email.html` and served at `/email`. The plain-text version is written to `public/email.txt` with React Email `render(..., { plainText: true })`, and the send script attaches that same text.
+`npm run build` renders the email, then builds the site. `/email` serves that HTML and `/email.txt` serves the plain text from React Email `render(..., { plainText: true })`. The send script attaches the same HTML and text.
 
 Preview it with the React Email dev server:
 
