@@ -19,7 +19,7 @@ const AboutPage = () => {
         <p className="mb-5">Hey, I&apos;m Bachir 🙋🏻‍♂️</p>
 
         <p className="mb-5">
-          I&apos;m a software engineer from Denmark with over 7
+          I&apos;m a software engineer from Denmark with over 9
           years of experience, currently working at
           JP/Politikens Hus. I was the first developer on a
           self-service project focused on building a white-label
@@ -55,7 +55,7 @@ const AboutPage = () => {
         </p>
 
         <p className="mb-5">
-          It&apos;s been over 6 years since I discovered the
+          It&apos;s been over 9 years since I discovered the
           world of programming. It&apos;s a discovery that never
           stops changing. I have become a big fan of TypeScript
           and Next.js. I have started to experiment a lot with
