@@ -7,7 +7,7 @@ export const projects = [
       'TypeScript',
       'Next.js',
       'TailwindCSS',
-      'OS Zero',
+      'Auth0',
       'NestJS',
     ],
     thumb: '/images/projects-logo/jpph.jpeg',
@@ -32,7 +32,7 @@ export const projects = [
 
       <ul class="mb-6 ml-6 list-disc space-y-2 text-md line-height-1.2">
         <li class="leading-relaxed">Served as the first developer on the project and helped define the technical direction</li>
-        <li class="leading-relaxed">Built both the frontend and backend using Next.js, TailwindCSS, OS Zero, and NestJS</li>
+        <li class="leading-relaxed">Built both the frontend and backend using Next.js, TailwindCSS, Auth0, and NestJS</li>
         <li class="leading-relaxed">Worked directly with business stakeholders and designers throughout the project</li>
         <li class="leading-relaxed">Helped hire two additional developers and led the team as the project expanded</li>
         <li class="leading-relaxed">Delivered a white-label self-service solution designed to scale across the company’s brands</li>

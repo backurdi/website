@@ -49,14 +49,14 @@ const experience = [
     summary:
       "First developer on a self-service white-label platform built to scale across the group's brands.",
     bullets: [
-      'Built frontend and backend systems with Next.js, TailwindCSS, OS Zero, and NestJS.',
+      'Built frontend and backend systems with Next.js, TailwindCSS, Auth0, and NestJS.',
       'Worked with stakeholders and designers from definition through delivery, then hired and led the expanded team.',
     ],
     stack: [
       'TypeScript',
       'Next.js',
       'TailwindCSS',
-      'OS Zero',
+      'Auth0',
       'NestJS',
     ],
   },
@@ -170,7 +170,7 @@ const nav = [
 
 const about = [
   "Hey, I'm Bachir 🙋🏻‍♂️",
-  "I'm a software engineer from Denmark with over 9 years of experience, currently working at JP/Politikens Hus. I was the first developer on a self-service project focused on building a white-label solution that can scale across the company's brands. I take projects from idea to delivery, working closely with business stakeholders and designers while building both frontend and backend systems with technologies like Next.js, Tailwind, OS Zero, and NestJS. I also took part in hiring the two additional developers who joined the team and led the team from there.",
+  "I'm a software engineer from Denmark with over 9 years of experience, currently working at JP/Politikens Hus. I was the first developer on a self-service project focused on building a white-label solution that can scale across the company's brands. I take projects from idea to delivery, working closely with business stakeholders and designers while building both frontend and backend systems with technologies like Next.js, Tailwind, Auth0, and NestJS. I also took part in hiring the two additional developers who joined the team and led the team from there.",
 ];
 
 const aboutMore = [
