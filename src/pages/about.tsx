@@ -28,7 +28,7 @@ const AboutPage = () => {
           working closely with business stakeholders and
           designers while building both frontend and backend
           systems with technologies like Next.js, Tailwind,
-          OS Zero, and NestJS. I also took part in hiring the
+          Auth0, and NestJS. I also took part in hiring the
           two additional developers who joined the team and led
           the team from there.
         </p>
