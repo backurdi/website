@@ -18,6 +18,14 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: 'Jersey 25';
+  src: url('/fonts/Jersey25.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 @layer base {
   body {
     @apply bg-stone-900 text-yellow-50/90 antialiased;

@@ -1,12 +1,15 @@
 import Head from 'next/head';
+import { useRouter } from 'next/router';
+
+const siteUrl = 'https://www.backurdi.com';
 
 // !STARTERCONF Change these default meta
 const defaultMeta = {
   title:
-    'Bachir Kurdi - Developer with an extraordinary (healthy level) obsession with designing and coding awesome stuff.',
+    'Bachir Kurdi: developer and maker of iPhone and Mac apps',
   siteName: 'Bachir Kurdi',
   description:
-    'Developer with an extraordinary (healthy level) obsession with designing and coding awesome stuff.',
+    'Bachir Kurdi is a developer in Copenhagen. See his work and the apps he makes: Stride, Weavlang, Hifz Coach, Nuvio and Reflectit.',
   // /** Without additional '/' on the end, e.g. https://theodorusclarence.com */
   // url: 'https://henriqgoncalvs.com',
   type: 'website',
@@ -15,8 +18,7 @@ const defaultMeta = {
    * No need to be filled, will be populated with openGraph function
    * If you wish to use a normal image, just specify the path below
    */
-  image:
-    'https://fwacebjldaedrokkvhzl.supabase.co/storage/v1/object/public/profileMedia/clzmedq9b0000146wq1iim0ja/image.jpg',
+  image: `${siteUrl}/images/open-graph.png`,
 };
 
 type SeoProps = {
@@ -25,6 +27,8 @@ type SeoProps = {
 } & Partial<typeof defaultMeta>;
 
 export const Seo = (props: SeoProps) => {
+  const { pathname } = useRouter();
+  const url = siteUrl + pathname;
   const meta = {
     ...defaultMeta,
     ...props,
@@ -46,7 +50,9 @@ export const Seo = (props: SeoProps) => {
 
       <meta name="robots" content={meta.robots} />
       <meta content={meta.description} name="description" />
+      <link rel="canonical" href={url} />
       {/* Open Graph */}
+      <meta property="og:url" content={url} />
       <meta property="og:type" content={meta.type} />
       <meta property="og:site_name" content={meta.siteName} />
       <meta
@@ -59,6 +65,8 @@ export const Seo = (props: SeoProps) => {
         property="og:image"
         content={meta.image}
       />
+      <meta property="og:image:alt" content="Bachir Kurdi" />
+      <meta name="twitter:card" content="summary" />
       <meta name="twitter:image" content={meta.image} />
 
       {/* Favicons */}

@@ -16,7 +16,12 @@ import { useNavContext } from '@/providers/nav-provider';
 import { ProfileImage } from '../components/profile-image';
 import Image from 'next/image';
 
-export const ProfileBanner = () => {
+export const ProfileBanner = ({
+  short,
+}: {
+  /** Without the birthday and the hobbies. On the home page those are on the planet. */
+  short?: boolean;
+}) => {
   const { setIsNavOpen, isNavOpen } = useNavContext();
   const intersectionRef = useRef(null);
   const intersection = useIntersection(intersectionRef, {
@@ -42,7 +47,7 @@ export const ProfileBanner = () => {
       ref={intersectionRef}
     >
       <div className="flex flex-col gap-4 px-4">
-        <div className="flex w-full justify-end gap-7 pb-5">
+        <div className="flex w-full items-center justify-between gap-2 pb-5 sm:justify-end sm:gap-7">
           <Link
             href="/cv.pdf"
             download
@@ -76,6 +81,7 @@ export const ProfileBanner = () => {
           <Link
             href="https://github.com/backurdi"
             external
+            aria-label="GitHub"
             leftIcon={<AiFillGithub />}
             variant="icon-button"
           />
@@ -83,6 +89,7 @@ export const ProfileBanner = () => {
           <Link
             href="https://www.linkedin.com/in/bachir-kurdi-0399a161/"
             external
+            aria-label="LinkedIn"
             leftIcon={<GrLinkedinOption />}
             variant="icon-button"
           />
@@ -93,7 +100,7 @@ export const ProfileBanner = () => {
             <span className="text-3xl font-bold">
               Bachir Kurdi
             </span>
-            <code className="font-mono text-base font-medium">
+            <code className="font-mono text-xs font-medium sm:text-base">
               Creating value for over 9 years
             </code>
           </h1>
@@ -110,7 +117,10 @@ export const ProfileBanner = () => {
         </p>
         <div
           className={clsx(
-            'flex flex-row flex-wrap items-center justify-start gap-5 border-y-[1px] border-gray-600/20',
+            'flex flex-row flex-wrap items-center justify-start border-gray-600/20',
+            short
+              ? 'gap-x-5 gap-y-2 border-t'
+              : 'gap-5 border-y-[1px]',
             'w-full py-3 text-sm font-semibold text-neutral-400/80',
             'sm:justify-between sm:gap-3'
           )}
@@ -125,58 +135,67 @@ export const ProfileBanner = () => {
             <span>Copenhagen - Denmark</span>
           </div>
 
-          <div className="flex items-center gap-1">
-            <MdOutlineCake size={16} color="fill-rose-100/50" />
-            <span>December 21th</span>
-          </div>
-        </div>
-        <p className="text-base text-sm">
-          What I like to do outside of work:
-        </p>
-        <div
-          className={clsx(
-            'flex flex-row flex-wrap items-center justify-start gap-5 border-y-[1px] border-gray-600/20',
-            'w-full py-3 text-sm font-semibold text-neutral-400/80',
-            'sm:justify-between sm:gap-3'
+          {!short && (
+            <div className="flex items-center gap-1">
+              <MdOutlineCake
+                size={16}
+                color="fill-rose-100/50"
+              />
+              <span>December 21th</span>
+            </div>
           )}
-        >
-          <div className="flex items-center gap-1">
-            <Image
-              src="/images/padel.svg"
-              alt="Padel"
-              width={22}
-              height={22}
-            />
-            <span>Padel tennis</span>
-          </div>
-          <div className="flex items-center gap-1">
-            <Image
-              src="/images/kimono.svg"
-              alt="Padel"
-              width={22}
-              height={22}
-            />
-            <span>Brazilian Jiu jitsu</span>
-          </div>
-          <div className="flex items-center gap-1">
-            <Image
-              src="/images/bouldering.svg"
-              alt="Padel"
-              width={22}
-              height={22}
-            />
-            <span>Bouldering</span>
-          </div>
-          <div className="flex items-center gap-1">
-            <Image
-              src="/images/coffee.svg"
-              alt="Padel"
-              width={22}
-              height={22}
-            />
-            <span>Good Coffee</span>
-          </div>
         </div>
+        {!short && (
+          <>
+            <p className="text-base text-sm">
+              What I like to do outside of work:
+            </p>
+            <div
+              className={clsx(
+                'flex flex-row flex-wrap items-center justify-start gap-5 border-y-[1px] border-gray-600/20',
+                'w-full py-3 text-sm font-semibold text-neutral-400/80',
+                'sm:justify-between sm:gap-3'
+              )}
+            >
+              <div className="flex items-center gap-1">
+                <Image
+                  src="/images/padel.svg"
+                  alt="Padel"
+                  width={22}
+                  height={22}
+                />
+                <span>Padel tennis</span>
+              </div>
+              <div className="flex items-center gap-1">
+                <Image
+                  src="/images/kimono.svg"
+                  alt="Padel"
+                  width={22}
+                  height={22}
+                />
+                <span>Brazilian Jiu jitsu</span>
+              </div>
+              <div className="flex items-center gap-1">
+                <Image
+                  src="/images/bouldering.svg"
+                  alt="Padel"
+                  width={22}
+                  height={22}
+                />
+                <span>Bouldering</span>
+              </div>
+              <div className="flex items-center gap-1">
+                <Image
+                  src="/images/coffee.svg"
+                  alt="Padel"
+                  width={22}
+                  height={22}
+                />
+                <span>Good Coffee</span>
+              </div>
+            </div>
+          </>
+        )}
       </div>
     </div>
   );
