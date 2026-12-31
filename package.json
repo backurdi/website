@@ -43,6 +43,7 @@
     "resend": "^6.41.0",
     "starfield-react": "3.1.0-dev-5",
     "superjson": "1.9.1",
+    "three": "0.188.0",
     "tsx": "^4.23.15",
     "zod": "^3.21.4"
   },
@@ -53,6 +54,7 @@
     "@types/prettier": "^2.7.2",
     "@types/react": "^18.0.28",
     "@types/react-dom": "^18.0.11",
+    "@types/three": "0.178.0",
     "@typescript-eslint/eslint-plugin": "^5.53.0",
     "@typescript-eslint/parser": "^5.53.0",
     "autoprefixer": "^10.4.7",

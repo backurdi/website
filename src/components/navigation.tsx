@@ -15,7 +15,7 @@ export const Navigation = () => {
         size="sm"
         leftIcon={<TbFile />}
       >
-        <span className="transition-all duration-300 ease-out group-hover:text-rose-200">
+        <span className="transition-all duration-300 ease-out group-hover:text-rose-200 max-sm:sr-only">
           CV
         </span>
       </Link>
@@ -24,13 +24,13 @@ export const Navigation = () => {
         leftIcon={<HiOutlineDocumentText />}
         size="sm"
       >
-        <span className="transition-all duration-300 ease-out group-hover:text-rose-200">
+        <span className="transition-all duration-300 ease-out group-hover:text-rose-200 max-sm:sr-only">
           About
         </span>
       </Link>
 
       <Link href="/guestbook" leftIcon={<GoBook />} size="sm">
-        <span className="transition-all duration-300 ease-out group-hover:text-rose-200">
+        <span className="transition-all duration-300 ease-out group-hover:text-rose-200 max-sm:sr-only">
           Guestbook
         </span>
       </Link>
@@ -38,6 +38,7 @@ export const Navigation = () => {
       <Link
         href="https://github.com/backurdi"
         external
+        aria-label="GitHub"
         leftIcon={<AiFillGithub />}
         variant="icon-button"
       />
@@ -45,6 +46,7 @@ export const Navigation = () => {
       <Link
         href="https://www.linkedin.com/in/bachir-kurdi-0399a161/"
         external
+        aria-label="LinkedIn"
         leftIcon={<GrLinkedinOption />}
         variant="icon-button"
       />

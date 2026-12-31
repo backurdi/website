@@ -1,0 +1,784 @@
+/* The page scrolls in front of the planet, which comes closer all the way down.
+   After landing, text sits in the sky and controls sit under the thumb.
+   src/planet fills in the parts with an id, and turns these on and off on the root:
+   ready, flat (the planet can't be drawn), world (it's yours to turn), city (landed), air (flying), carded, night. */
+.root {
+  --ink: #1c1917;
+  --panel: rgb(28 25 23 / 88%);
+  --line: rgb(255 255 255 / 17%);
+  --quiet: #6b6460;
+  --sun: #fecdd3;
+  --cream: #fefce8;
+  --live: #be4b62;
+  --mono: 'Cascadia', ui-monospace, monospace;
+  --t: env(safe-area-inset-top, 0px);
+  --b: env(safe-area-inset-bottom, 0px);
+  --fg: #1c1917;
+  --haze: #cfe3ea;
+  position: relative;
+  overflow-x: clip;
+}
+.root:global(.night) {
+  --fg: #ffffff;
+  --haze: #4a5186;
+}
+.root * {
+  -webkit-tap-highlight-color: transparent;
+}
+.root :global(#stars) {
+  position: fixed;
+  z-index: -10;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+  pointer-events: none;
+  /* the grain of the other pages, as a small picture: that one is worked out again while you scroll */
+  background: #1c1917 url('/images/planet/grain.webp') 0 0 /
+    160px;
+}
+
+/* ---------- the page */
+.root :global(#page) {
+  position: relative;
+  padding-top: calc(var(--t) + 32px);
+}
+.root :global(#page a:focus-visible),
+.root :global(#page button:focus-visible) {
+  outline: 2px solid var(--sun);
+  outline-offset: 3px;
+}
+/* out of the way while you fly to an island */
+.root:global(.air) :global(#page),
+.root:global(.city) :global(#page) {
+  opacity: 0;
+}
+.root :global(#page) {
+  transition: opacity 0.3s;
+}
+/* keeps the words readable where the planet is behind them */
+.root :global(#work),
+.root :global(#names) {
+  --edge: #1c1917;
+  text-shadow: 0 0 2px var(--edge), 0 0 6px var(--edge);
+}
+/* room for the planet while it's far away */
+.root :global(#gap) {
+  height: 148px;
+}
+.root :global(#side) {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 44vh 20px 38vh;
+  padding: 44svh 20px 38svh;
+}
+.root :global(#names ul) {
+  display: grid;
+  gap: 14px;
+  margin-top: 18px;
+}
+.root :global(#names li a) {
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.25;
+  padding-right: 8px;
+}
+.root :global(#names li img) {
+  width: 46px;
+  height: 46px;
+  border-radius: 11px;
+}
+.root :global(#names li svg) {
+  width: 0.72em;
+  height: 0.72em;
+}
+.root :global(#end) {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  padding: calc(var(--t) + 36px) 16px calc(var(--b) + 24px);
+}
+/* the title waits for the planet, or it would slide out from behind it */
+.root :global(#end > h2),
+.root :global(#end > p) {
+  transition: opacity 0.4s;
+}
+.root:global(.ready):not(:global(.world)) :global(#end > h2),
+.root:global(.ready):not(:global(.world)) :global(#end > p) {
+  opacity: 0;
+}
+.root :global(#arrival) {
+  flex: 1;
+  min-height: 250px;
+}
+.root :global(.beside-only) {
+  display: none;
+}
+/* the same line as BESIDE in src/planet/scroll.ts */
+@media (min-width: 900px) and (min-aspect-ratio: 1/1),
+  (min-width: 560px) and (max-height: 480px) {
+  .root :global(#page) {
+    padding-top: 72px;
+  }
+  .root :global(#gap) {
+    height: 28px;
+  }
+  .root :global(#side) {
+    max-width: none;
+    min-height: 100vh;
+    min-height: 100svh;
+    margin-top: 26vh;
+    padding: 40px 0 40px max(32px, 7.6vw);
+    display: flex;
+    align-items: center;
+  }
+  .root :global(#names ul) {
+    gap: 18px;
+    margin-top: 24px;
+  }
+  .root :global(#names li a) {
+    font-size: clamp(28px, 2.7vw, 42px);
+  }
+  .root :global(#names li img) {
+    width: 1.45em;
+    height: 1.45em;
+    border-radius: 0.34em;
+  }
+  .root :global(#end),
+  .root :global(.tall-only) {
+    display: none;
+  }
+  .root :global(.beside-only) {
+    display: flex;
+  }
+}
+/* a phone on its side: the names and the buttons fit next to the planet */
+@media (min-width: 560px) and (max-height: 480px) {
+  .root :global(#page) {
+    padding-top: calc(var(--t) + 24px);
+  }
+  .root :global(#side) {
+    padding: 16px 0 16px
+      max(24px, env(safe-area-inset-left, 0px));
+  }
+  .root :global(#names ul) {
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .root :global(#names li a) {
+    font-size: 20px;
+  }
+  .root :global(#names .beside-only) {
+    margin-top: 14px;
+  }
+}
+.root:global(.flat) :global(#end),
+.root:global(.flat) :global(#ui),
+.root:global(.flat) :global(#labels) {
+  display: none;
+}
+.root:global(.flat) :global(#stage) {
+  visibility: hidden;
+}
+.root:global(.flat) :global(.still) {
+  position: absolute;
+  opacity: 1 !important;
+}
+.root:global(.flat) :global(#side) {
+  padding-top: 80px;
+  padding-bottom: 80px;
+}
+.root :global(.still) {
+  position: fixed;
+  z-index: -5;
+  height: auto;
+  pointer-events: none;
+  max-width: none;
+}
+.root:global(.ready) :global(.still) {
+  opacity: 0 !important;
+  visibility: hidden;
+  transition: opacity 0.3s 0.45s, visibility 0s 0.8s;
+}
+
+/* ---------- the world */
+.root :global(#labels),
+.root :global(#ui) {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.root :global([hidden]) {
+  display: none !important;
+}
+.root :global(.probe) {
+  position: absolute;
+  top: 0;
+  width: 0;
+  height: 100vh;
+  height: 100svh;
+  visibility: hidden;
+}
+.root :global(canvas) {
+  display: block;
+  transform-origin: 0 0;
+  width: 100%;
+  height: 100%;
+}
+.root :global(#stage) {
+  position: fixed;
+  z-index: -5;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+  outline: none;
+  opacity: 0;
+  transition: opacity 0.45s;
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.root:global(.ready) :global(#stage) {
+  opacity: 1;
+}
+
+/* on the planet your finger turns it, on the sky around it the page still scrolls */
+.root :global(#grab) {
+  position: fixed;
+  border-radius: 50%;
+  display: none;
+  touch-action: none;
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.root:global(.world) :global(#grab) {
+  display: block;
+}
+.root :global(#grab:active) {
+  cursor: grabbing;
+}
+.root:global(.world) :global(#labels button) {
+  pointer-events: auto;
+  touch-action: none;
+  cursor: pointer;
+}
+.root:global(.city) :global(#stage) {
+  z-index: 0;
+  pointer-events: auto;
+  touch-action: none;
+}
+.root :global(#labels),
+.root :global(#ui) {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+.root :global(#labels) {
+  overflow: hidden;
+}
+
+/* sky colour behind the words once you zoom in and buildings get behind them */
+.root :global(#haze) {
+  position: fixed;
+  inset: 0 0 auto;
+  height: calc(var(--t) + 270px);
+  background: linear-gradient(var(--haze) 62%, transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+.root :global(#ui) {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.25s, visibility 0.25s;
+}
+.root:global(.city) :global(#ui) {
+  visibility: visible;
+  opacity: 1;
+}
+.root:global(.air) :global(#ui) {
+  visibility: hidden;
+  opacity: 0;
+}
+.root :global(#ui) {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: calc(var(--t) + 18px) 16px calc(var(--b) + 14px);
+}
+.root :global(#ui button),
+.root :global(#ui a),
+.root :global(#track) {
+  pointer-events: auto;
+}
+.root :global(header) {
+  max-width: 430px;
+  color: var(--fg);
+  transition: color 0.5s;
+}
+.root :global(#title) {
+  outline: none;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.root :global(#title.long) {
+  font-size: 34px;
+  line-height: 44px;
+}
+.root :global(#status) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  font: 600 13px/1.3 var(--mono);
+  min-height: 24px;
+}
+.root :global(#text) {
+  font-size: 17px;
+  line-height: 1.42;
+  font-weight: 500;
+  margin: 8px 0 0;
+  max-width: 23em;
+  text-wrap: pretty;
+  min-height: 2.84em;
+}
+.root :global(#visit) {
+  display: inline-block;
+  color: inherit;
+  font-weight: 600;
+  font-size: 16px;
+  padding: 10px 12px 10px 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.root :global(#pill) {
+  background: var(--live);
+  color: #fff;
+  padding: 2px 9px 3px;
+  border-radius: 99px;
+}
+.root :global(.px),
+.root :global(.tag) {
+  color: var(--cream);
+  background: var(--panel);
+  border-radius: 99px;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.root :global(.px) {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  min-height: 44px;
+  padding: 8px 16px;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.15s;
+}
+.root :global(.px:active) {
+  transform: scale(0.96);
+}
+.root :global(button:focus-visible),
+.root :global(a:focus-visible),
+.root :global(#track:focus-visible) {
+  outline: 3px solid var(--sun);
+  outline-offset: 6px;
+}
+.root :global(#planet) {
+  position: absolute;
+  top: calc(var(--t) + 22px);
+  right: 20px;
+}
+.root :global(footer) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.root :global(#hint) {
+  margin: 0;
+  flex: 1;
+  padding: 0 14px;
+  text-wrap: balance;
+  line-height: 1.35;
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--fg);
+  transition: opacity 0.5s, color 0.5s;
+  text-align: center;
+}
+.root:global(.city) :global(#hint) {
+  text-shadow: 0 0 5px var(--haze), 0 0 5px var(--haze),
+    0 0 10px var(--haze), 0 0 14px var(--haze);
+}
+.root :global(#nav) {
+  align-self: stretch;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 46px;
+  padding: 0 4px;
+}
+.root :global(#nav button) {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+}
+.root :global(#nav button::before) {
+  content: '';
+  width: 10px;
+  height: 10px;
+  margin-left: -4px;
+  border: solid currentColor;
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+}
+.root :global(#play::before) {
+  content: '';
+  width: 15px;
+  height: 18px;
+  margin-left: 6px;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.root :global(#nav #prev::before) {
+  margin: 0 -4px 0 0;
+  transform: rotate(-135deg);
+}
+.root :global(#panel) {
+  align-self: stretch;
+  display: flex;
+  background: var(--panel);
+  height: 96px;
+  border-radius: 18px;
+  box-shadow: inset 0 0 0 1px var(--line);
+  max-width: 900px;
+  width: 100%;
+  margin: 0 auto;
+}
+.root :global(#play) {
+  width: 56px;
+  flex: none;
+  border: 0;
+  background: none;
+  color: var(--sun);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.root :global(#play.on::before) {
+  width: 18px;
+  height: 20px;
+  margin-left: 4px;
+  clip-path: none;
+  background: linear-gradient(
+    90deg,
+    currentColor 6px,
+    transparent 6px 12px,
+    currentColor 12px
+  );
+}
+.root :global(#track) {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  margin-right: 30px;
+  touch-action: none;
+  cursor: pointer;
+}
+.root :global(#line) {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 52px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--quiet);
+}
+.root :global(#done) {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 2px;
+  background: var(--sun);
+}
+.root :global(#thumb) {
+  position: absolute;
+  top: 43px;
+  width: 22px;
+  height: 22px;
+  margin-left: -11px;
+  border-radius: 50%;
+  background: var(--cream);
+  box-shadow: 0 1px 6px rgb(0 0 0 / 45%);
+}
+.root :global(#live) {
+  position: absolute;
+  right: -20px;
+  top: 42px;
+  font: 600 12px/1 var(--mono);
+  padding: 6px 9px;
+  border-radius: 99px;
+  color: #fff;
+  background: var(--quiet);
+}
+.root :global(#live.on) {
+  background: var(--live);
+}
+.root :global(#marks span) {
+  position: absolute;
+  top: 68px;
+  font: 500 11.5px/1 var(--mono);
+  color: var(--cream);
+  white-space: nowrap;
+}
+.root :global(#marks i) {
+  position: absolute;
+  border-radius: 2px;
+  background: var(--quiet);
+}
+.root :global(#marks i.past) {
+  background: #b9a7ac;
+}
+.root :global(#marks i.now) {
+  background: var(--sun);
+}
+.root :global(#marks i.in) {
+  background: #9bd67c;
+}
+.root :global(#marks i.sel) {
+  outline: 2px solid #fff;
+}
+.root :global(.tag) {
+  position: absolute;
+  left: 0;
+  top: 0;
+  white-space: pre;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  padding: 6px 12px;
+  will-change: transform;
+  transition: opacity 0.18s;
+}
+
+/* a name sign: the square says how far the branch is */
+.root :global(.tag.sign) {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  line-height: 1.2;
+  padding: 5px 11px 5px 9px;
+  border-radius: 14px;
+}
+.root :global(.tag.sign::before) {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--dot, #9bd67c);
+}
+.root :global(.tag.main) {
+  color: var(--ink);
+  background: #f0d281;
+}
+.root :global(button.tag) {
+  border: 0;
+  margin: 0;
+  text-align: left;
+}
+.root :global(.tag.icon) {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px 5px 5px;
+}
+.root :global(.tag.icon::before) {
+  content: '';
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--icon) center / cover;
+}
+.root :global(.tag.plain::before) {
+  display: none;
+}
+.root :global(.tag.plain) {
+  padding: 5px 11px;
+}
+.root :global(#nav.off) {
+  display: none;
+}
+.root:global(.carded) :global(#text),
+.root:global(.carded) :global(#visit) {
+  display: none;
+}
+.root:global(.carded) :global(#haze) {
+  height: calc(var(--t) + 170px);
+}
+.root :global(#card) {
+  pointer-events: auto;
+  position: relative;
+  align-self: center;
+  width: 100%;
+  max-width: 520px;
+  background: var(--panel);
+  color: var(--cream);
+  padding: 14px 18px 16px;
+  border-radius: 18px;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.root :global(#card h2) {
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 5px 0 4px;
+}
+.root :global(#cardstate) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: 44px;
+  font: 500 12.5px/1.3 var(--mono);
+}
+.root :global(#cardstate::before) {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--dot);
+}
+.root :global(#cardtext) {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: 500;
+  text-wrap: pretty;
+}
+.root :global(#cardrow) {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 12px;
+  min-height: 22px;
+  font: 500 12.5px/1 var(--mono);
+}
+.root :global(#watch) {
+  font: 600 15px/1 'Satoshi', sans-serif;
+  color: var(--ink);
+  background: var(--sun);
+  border-radius: 10px;
+  min-height: 44px;
+  padding: 0 16px;
+  cursor: pointer;
+}
+.root :global(#close) {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 48px;
+  height: 48px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.root :global(#close::before) {
+  content: '';
+  width: 18px;
+  height: 18px;
+  background: linear-gradient(currentColor, currentColor) 50%/100%
+      2px no-repeat,
+    linear-gradient(currentColor, currentColor) 50%/2px 100%
+      no-repeat;
+  transform: rotate(45deg);
+}
+.root :global(.tag.say) {
+  color: var(--ink);
+  background: var(--cream);
+  font-size: 15px;
+  padding: 8px 13px;
+  border-radius: 14px;
+  box-shadow: 0 2px 10px rgb(0 0 0 / 22%);
+}
+.root :global(.tag.small) {
+  color: var(--ink);
+  background: #f0d281;
+  font-size: 12.5px;
+  padding: 4px 10px;
+}
+.root :global(.tag.tail::after) {
+  content: '';
+  position: absolute;
+  left: calc(50% + var(--dx, 0px));
+  bottom: -7px;
+  width: 14px;
+  height: 8px;
+  margin-left: -7px;
+  background: inherit;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+@media (max-width: 350px) {
+  .root :global(#title) {
+    font-size: 32px;
+  }
+}
+@media (min-width: 760px) and (min-height: 561px) {
+  .root :global(#ui) {
+    padding: calc(var(--t) + 34px) 44px calc(var(--b) + 26px);
+  }
+  .root :global(#title) {
+    font-size: 60px;
+  }
+  .root :global(#text) {
+    font-size: 19px;
+  }
+  .root :global(#status) {
+    font-size: 15px;
+  }
+  .root :global(#planet) {
+    top: calc(var(--t) + 40px);
+    right: 48px;
+  }
+  .root :global(footer) {
+    gap: 20px;
+  }
+}
+@media (max-height: 560px) {
+  .root :global(#title) {
+    font-size: 30px;
+  }
+  .root :global(#text) {
+    font-size: 15px;
+    min-height: 0;
+    max-width: 19em;
+  }
+  .root :global(#panel) {
+    height: 84px;
+  }
+}
+
+/* a phone on its side */
+@media (max-height: 480px) and (min-width: 560px) {
+  .root:global(.city) :global(#nav) {
+    display: none !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .root * {
+    transition: none !important;
+  }
+}
